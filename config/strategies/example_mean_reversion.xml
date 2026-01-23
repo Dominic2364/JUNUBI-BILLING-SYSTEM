@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<strategy>
+  <!-- Strategy Metadata -->
+  <metadata>
+    <name>Mean Reversion Strategy</name>
+    <description>Buy oversold conditions (RSI below 30) and sell overbought conditions (RSI above 70)</description>
+    <enabled>true</enabled>
+  </metadata>
+
+  <!-- Symbols to Trade -->
+  <symbols>
+    <symbol>R_50</symbol>
+    <symbol>R_75</symbol>
+  </symbols>
+
+  <!-- Entry Signals -->
+  <entrySignals>
+    <!-- Buy signal: RSI crosses below 30 (oversold) -->
+    <signal type="indicator">
+      <condition>buy</condition>
+      <operator>cross_below</operator>
+      <value>30</value>
+      <indicator name="RSI">
+        <period>14</period>
+        <field>close</field>
+      </indicator>
+    </signal>
+
+    <!-- Sell signal: RSI crosses above 70 (overbought) -->
+    <signal type="indicator">
+      <condition>sell</condition>
+      <operator>cross_above</operator>
+      <value>70</value>
+      <indicator name="RSI">
+        <period>14</period>
+        <field>close</field>
+      </indicator>
+    </signal>
+  </entrySignals>
+
+  <!-- Exit Rules -->
+  <exitRules>
+    <!-- Stop loss: 1.5% below entry price -->
+    <rule type="stop_loss">
+      <percentage>1.5</percentage>
+    </rule>
+
+    <!-- Take profit: 2.5% above entry price -->
+    <rule type="take_profit">
+      <percentage>2.5</percentage>
+    </rule>
+
+    <!-- Time-based exit: Close after 45 minutes -->
+    <rule type="time">
+      <timeMinutes>45</timeMinutes>
+    </rule>
+  </exitRules>
+
+  <!-- Position Sizing -->
+  <positionSizing>
+    <method>percentage</method>
+    <value>1.5</value>
+    <maxRiskPerTrade>0.5</maxRiskPerTrade>
+  </positionSizing>
+
+  <!-- Trading Hours -->
+  <tradingHours>
+    <daysOfWeek>1,2,3,4,5</daysOfWeek>
+    <startHour>0</startHour>
+    <endHour>23</endHour>
+    <timezone>UTC</timezone>
+  </tradingHours>
+
+  <!-- Risk Management -->
+  <riskManagement>
+    <maxOpenPositions>2</maxOpenPositions>
+  </riskManagement>
+</strategy>

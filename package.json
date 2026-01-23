@@ -1,0 +1,53 @@
+{
+  "name": "deriv-trading-bot",
+  "version": "1.0.0",
+  "description": "Comprehensive production-ready automated trading bot for Deriv with XML-based strategy configuration",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "watch": "tsx watch src/index.ts",
+    "clean": "rm -rf dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dominic2364/JUNUBI-BILLING-SYSTEM.git"
+  },
+  "keywords": [
+    "trading-bot",
+    "deriv",
+    "automated-trading",
+    "algorithmic-trading",
+    "forex",
+    "cryptocurrency",
+    "technical-analysis",
+    "trading-strategy",
+    "risk-management",
+    "websocket",
+    "typescript"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Dominic2364/JUNUBI-BILLING-SYSTEM/issues"
+  },
+  "homepage": "https://github.com/Dominic2364/JUNUBI-BILLING-SYSTEM#readme",
+  "dependencies": {
+    "@deriv/deriv-api": "^1.0.15",
+    "@types/uuid": "^10.0.0",
+    "dotenv": "^17.2.3",
+    "uuid": "^13.0.0",
+    "winston": "^3.19.0",
+    "ws": "^8.19.0",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.10",
+    "@types/ws": "^8.18.1",
+    "@types/xml2js": "^0.4.14",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
