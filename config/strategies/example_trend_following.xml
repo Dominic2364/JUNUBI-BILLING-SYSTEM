@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<strategy>
+  <!-- Strategy Metadata -->
+  <metadata>
+    <name>Trend Following Strategy</name>
+    <description>A simple trend following strategy using moving average crossovers</description>
+    <enabled>true</enabled>
+  </metadata>
+
+  <!-- Symbols to Trade -->
+  <symbols>
+    <symbol>R_50</symbol>
+    <symbol>R_75</symbol>
+    <symbol>R_100</symbol>
+  </symbols>
+
+  <!-- Entry Signals -->
+  <entrySignals>
+    <!-- Buy signal: When price crosses above 20-period SMA -->
+    <signal type="indicator">
+      <condition>buy</condition>
+      <operator>cross_above</operator>
+      <indicator name="SMA">
+        <period>20</period>
+        <field>close</field>
+      </indicator>
+    </signal>
+
+    <!-- Sell signal: When price crosses below 20-period SMA -->
+    <signal type="indicator">
+      <condition>sell</condition>
+      <operator>cross_below</operator>
+      <indicator name="SMA">
+        <period>20</period>
+        <field>close</field>
+      </indicator>
+    </signal>
+  </entrySignals>
+
+  <!-- Exit Rules -->
+  <exitRules>
+    <!-- Stop loss: 2% below entry price -->
+    <rule type="stop_loss">
+      <percentage>2</percentage>
+    </rule>
+
+    <!-- Take profit: 3% above entry price -->
+    <rule type="take_profit">
+      <percentage>3</percentage>
+    </rule>
+
+    <!-- Time-based exit: Close after 30 minutes -->
+    <rule type="time">
+      <timeMinutes>30</timeMinutes>
+    </rule>
+  </exitRules>
+
+  <!-- Position Sizing -->
+  <positionSizing>
+    <method>percentage</method>
+    <value>2</value>
+    <maxRiskPerTrade>1</maxRiskPerTrade>
+  </positionSizing>
+
+  <!-- Trading Hours (Optional) -->
+  <tradingHours>
+    <daysOfWeek>1,2,3,4,5</daysOfWeek>
+    <startHour>0</startHour>
+    <endHour>23</endHour>
+    <timezone>UTC</timezone>
+  </tradingHours>
+
+  <!-- Risk Management -->
+  <riskManagement>
+    <maxOpenPositions>3</maxOpenPositions>
+  </riskManagement>
+</strategy>

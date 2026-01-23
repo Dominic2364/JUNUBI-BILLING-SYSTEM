@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<strategy>
+  <!-- Strategy Metadata -->
+  <metadata>
+    <name>Advanced Multi-Indicator Strategy</name>
+    <description>Complex strategy combining RSI, SMA, and MACD with multiple conditions</description>
+    <enabled>false</enabled>
+  </metadata>
+
+  <!-- Symbols to Trade -->
+  <symbols>
+    <symbol>R_50</symbol>
+    <symbol>R_75</symbol>
+    <symbol>R_100</symbol>
+  </symbols>
+
+  <!-- Entry Signals - Buy when ALL conditions are met -->
+  <entrySignals>
+    <!-- Buy Signal: Multiple conditions must all be true -->
+    <signal type="custom">
+      <condition>buy</condition>
+      <logic>AND</logic>
+      <subSignals>
+        <!-- Condition 1: Price above 50 SMA (uptrend) -->
+        <signal type="indicator">
+          <condition>buy</condition>
+          <operator>gt</operator>
+          <indicator name="SMA">
+            <period>50</period>
+            <field>close</field>
+          </indicator>
+        </signal>
+        
+        <!-- Condition 2: RSI between 40-60 (not overbought/oversold) -->
+        <signal type="indicator">
+          <condition>buy</condition>
+          <operator>gt</operator>
+          <value>40</value>
+          <indicator name="RSI">
+            <period>14</period>
+            <field>close</field>
+          </indicator>
+        </signal>
+        
+        <!-- Condition 3: MACD histogram positive (bullish momentum) -->
+        <signal type="indicator">
+          <condition>buy</condition>
+          <operator>gt</operator>
+          <indicator name="MACD">
+            <period>12</period>
+          </indicator>
+        </signal>
+      </subSignals>
+    </signal>
+    
+    <!-- Sell Signal: Multiple conditions must all be true -->
+    <signal type="custom">
+      <condition>sell</condition>
+      <logic>AND</logic>
+      <subSignals>
+        <!-- Condition 1: Price below 50 SMA (downtrend) -->
+        <signal type="indicator">
+          <condition>sell</condition>
+          <operator>lt</operator>
+          <indicator name="SMA">
+            <period>50</period>
+            <field>close</field>
+          </indicator>
+        </signal>
+        
+        <!-- Condition 2: RSI between 40-60 -->
+        <signal type="indicator">
+          <condition>sell</condition>
+          <operator>lt</operator>
+          <value>60</value>
+          <indicator name="RSI">
+            <period>14</period>
+            <field>close</field>
+          </indicator>
+        </signal>
+        
+        <!-- Condition 3: MACD histogram negative (bearish momentum) -->
+        <signal type="indicator">
+          <condition>sell</condition>
+          <operator>lt</operator>
+          <indicator name="MACD">
+            <period>12</period>
+          </indicator>
+        </signal>
+      </subSignals>
+    </signal>
+  </entrySignals>
+
+  <!-- Exit Rules - Multiple exit strategies -->
+  <exitRules>
+    <!-- Stop loss: 2% below entry -->
+    <rule type="stop_loss">
+      <percentage>2</percentage>
+    </rule>
+
+    <!-- Take profit: 4% above entry -->
+    <rule type="take_profit">
+      <percentage>4</percentage>
+    </rule>
+
+    <!-- Time-based exit: Close after 2 hours if no other exit triggered -->
+    <rule type="time">
+      <timeMinutes>120</timeMinutes>
+    </rule>
+
+    <!-- Signal-based exit: Close when opposite MACD signal -->
+    <rule type="signal">
+      <signal type="indicator">
+        <condition>sell</condition>
+        <operator>cross_below</operator>
+        <indicator name="MACD">
+          <period>12</period>
+        </indicator>
+      </signal>
+    </rule>
+  </exitRules>
+
+  <!-- Position Sizing - Kelly Criterion with safeguards -->
+  <positionSizing>
+    <method>kelly</method>
+    <value>1</value>
+    <maxRiskPerTrade>2</maxRiskPerTrade>
+  </positionSizing>
+
+  <!-- Trading Hours - Only trade during active market hours -->
+  <tradingHours>
+    <daysOfWeek>1,2,3,4,5</daysOfWeek>
+    <startHour>6</startHour>
+    <endHour>22</endHour>
+    <timezone>UTC</timezone>
+  </tradingHours>
+
+  <!-- Risk Management - Conservative limits -->
+  <riskManagement>
+    <maxOpenPositions>2</maxOpenPositions>
+  </riskManagement>
+</strategy>
